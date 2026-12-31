@@ -1,0 +1,23 @@
+name: Phase 9 synthetic market data quality contracts
+on:
+  push:
+    paths:
+      - 'test/phase-nine-market-data.test.mjs'
+      - '.github/workflows/phase-nine-market-data.yml'
+  pull_request:
+    paths:
+      - 'test/phase-nine-market-data.test.mjs'
+      - '.github/workflows/phase-nine-market-data.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  phase-nine-market-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test test/phase-nine-market-data.test.mjs
