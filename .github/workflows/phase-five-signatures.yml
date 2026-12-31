@@ -1,0 +1,19 @@
+name: Phase 5 ephemeral digital signature contracts
+on:
+  push:
+    paths:
+      - 'test/phase-five-signatures.test.mjs'
+      - '.github/workflows/phase-five-signatures.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  phase-five-signatures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test test/phase-five-signatures.test.mjs
