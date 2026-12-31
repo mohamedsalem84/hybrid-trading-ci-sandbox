@@ -1,0 +1,19 @@
+name: Phase 4 synthetic resilience contracts
+on:
+  push:
+    paths:
+      - 'test/phase-four-security.test.mjs'
+      - '.github/workflows/phase-four-security.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  phase-four-security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test test/phase-four-security.test.mjs
