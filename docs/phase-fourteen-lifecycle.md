@@ -1,0 +1,3 @@
+# Phase 14: synthetic SQLite approval lifecycle
+
+This public Python fixture tests one-time consumption, replay after restart, binding mismatch, rollback on simulated crash, halt denial, and two competing claimers. It is not the private implementation and does not verify a real quote provider, ledger issuer, risk decision, trusted issuance or broker settlement. `fixture_seed` and direct test-only resume are deliberately insecure setup helpers and MUST NOT be reused in production. A successful CI run cannot authorize paper/live trading. The original private PR #16 and Issue #17 remain blocked pending real provenance, protected keys, durable independent anchors, authorized resume, full risk/settlement transaction integration and independent review.
