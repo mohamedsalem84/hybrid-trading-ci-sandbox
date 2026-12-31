@@ -1,0 +1,3 @@
+# Phase 34: synthetic trust-floor authority key lifecycle
+
+11 tests cover rotation, revocation, nonce replay, expiry, tampering, stale floor, unavailable authority and non-consumption on rejection. All keys, floor, revocations and replay markers are local in-memory fixtures; none is protected or durable across restart. The expiry uses a caller-supplied integer clock and does not prove trusted time. A boolean `available` simulates outage rather than a network failure. No live independent authority, real provider identity, original private Python integration, or paper/live trading is enabled. Private PR #16 remains Draft and Issue #17 remains open.
