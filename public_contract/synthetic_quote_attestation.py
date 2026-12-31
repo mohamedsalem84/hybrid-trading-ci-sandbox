@@ -1,13 +1,9 @@
-"""Synthetic two-boundary HMAC contract. NOT real provider authentication.
-
-All keys are generated in tests, never stored here. Provider keys are a fixture
-assumption, not evidence of a commercial provider identity. No trading API.
-"""
+"""Synthetic two-boundary HMAC contract; not real provider authentication."""
 import hashlib
 import hmac
 import json
 import math
-from datetime import datetime, timezone
+from datetime import datetime
 
 
 class EvidenceRejected(PermissionError):
@@ -15,7 +11,10 @@ class EvidenceRejected(PermissionError):
 
 
 def canonical(value):
-    return json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode('utf-8')
+    try:
+        return json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode('utf-8')
+    except (TypeError, ValueError) as exc:
+        raise EvidenceRejected('INVALID_PAYLOAD') from exc
 
 
 def mac(key, payload):
@@ -63,8 +62,7 @@ def verify_and_attest(receipt, provider_mac, *, provider_keys, verifier_key, ver
                 'evidence_id': evidence_id, 'provider_receipt_digest': hashlib.sha256(canonical(receipt)).hexdigest(),
                 'verifier_key_id': verifier_key_id}
     signature = mac(verifier_key, envelope)
-    # This is in-memory replay tracking only, not a durable atomic registry.
-    used_ids.add(evidence_id)
+    used_ids.add(evidence_id)  # Synthetic in-memory replay tracking, not durable.
     return {'envelope': envelope, 'verifier_mac': signature, 'trading_enabled': False}
 
 
