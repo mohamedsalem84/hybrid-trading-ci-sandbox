@@ -1,0 +1,17 @@
+name: Phase 20 composed synthetic security boundary
+on:
+  push:
+    branches: [main, 'feat/phase-20-end-to-end-synthetic-boundary']
+  pull_request:
+  workflow_dispatch:
+jobs:
+  python-contract:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests_python -p 'test_phase_twenty_composed.py' -v
