@@ -1,0 +1,25 @@
+name: Phase 17 synthetic quote attestation
+on:
+  push:
+    paths:
+      - 'public_contract/synthetic_quote_attestation.py'
+      - 'tests_python/test_synthetic_quote_attestation.py'
+      - '.github/workflows/phase-seventeen-attestation.yml'
+  pull_request:
+    paths:
+      - 'public_contract/synthetic_quote_attestation.py'
+      - 'tests_python/test_synthetic_quote_attestation.py'
+      - '.github/workflows/phase-seventeen-attestation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  phase-seventeen-attestation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests_python -v
