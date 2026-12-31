@@ -1,0 +1,21 @@
+name: Phase 36 synthetic no silent rebootstrap
+on:
+  push:
+    paths:
+      - 'tests_python/test_phase_thirty_six_no_rebootstrap.py'
+      - '.github/workflows/phase-thirty-six-no-rebootstrap.yml'
+  pull_request:
+  workflow_dispatch:
+jobs:
+  no-rebootstrap:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run synthetic no silent rebootstrap checks
+        run: python -m unittest discover -s tests_python -p 'test_phase_thirty_six_no_rebootstrap.py' -v
