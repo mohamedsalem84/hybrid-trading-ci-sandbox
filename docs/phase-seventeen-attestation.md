@@ -1,0 +1,5 @@
+# Phase 17: synthetic provider receipt and verifier attestation
+
+This public Python fixture models TWO separate trust boundaries using different in-memory HMAC keys: a fictional provider receipt and a verifier-signed canonical envelope. Tests cover modified receipt, unknown provider, stale/future timestamps, wrong asset, replay, tampered envelope, unknown verifier key and disabled trading.
+
+**Not real provider authentication:** the fixture assumes the provider HMAC key is authentic. It does not prove any real market-data provider's identity, network TLS endpoint, legal authorization, custody, or independence. HMAC is symmetric and requires protected shared keys; public keys/credentials must never be committed. Replay tracking is in-memory and not durable. It is not integrated with private PR #16 / Issue #17 or atomic ledger/risk/settlement. Successful CI must not authorize paper/live trading. Next production work: select and independently verify an actual provider-specific authentication method, isolate verifier credentials, persist replay IDs transactionally and perform private integration security review.
