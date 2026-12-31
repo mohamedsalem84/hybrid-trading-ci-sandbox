@@ -1,0 +1,3 @@
+# Phase 13 synthetic approval boundary
+
+Public standalone Python tests model Issue #17 / PR #16 acceptance fields (order ID, instrument, side, quantity, price, quote evidence ID, ledger version). All approval issuance and consumption deliberately fail closed. SQLite rows and caller-provided booleans never confer trust. This is a regression boundary, NOT an implemented atomic trusted approval system. No private code, secrets, live provider, or paper settlement. Real independent provider and ledger authentication, durable atomic issuance/consumption, restart and concurrency semantics, and security review remain blockers.
