@@ -1,0 +1,25 @@
+name: Phase 12 public Python provenance contract
+on:
+  push:
+    paths:
+      - 'public_contract/**'
+      - 'tests_python/**'
+      - '.github/workflows/phase-twelve-python-contract.yml'
+  pull_request:
+    paths:
+      - 'public_contract/**'
+      - 'tests_python/**'
+      - '.github/workflows/phase-twelve-python-contract.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-python-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests_python -v
