@@ -1,0 +1,19 @@
+name: Phase 6 synthetic durable trust contracts
+on:
+  push:
+    paths:
+      - 'test/phase-six-durable-trust.test.mjs'
+      - '.github/workflows/phase-six-durable-trust.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  phase-six-durable-trust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test test/phase-six-durable-trust.test.mjs
