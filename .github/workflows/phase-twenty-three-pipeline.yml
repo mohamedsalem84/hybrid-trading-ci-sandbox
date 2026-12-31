@@ -1,0 +1,17 @@
+name: Phase 23 synthetic receipt digest replay risk
+on:
+  push:
+    branches: [main, 'feat/phase-23-receipt-digest-replay-risk']
+  pull_request:
+  workflow_dispatch:
+jobs:
+  python-contract:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests_python -p 'test_phase_twenty_three_pipeline.py' -v
