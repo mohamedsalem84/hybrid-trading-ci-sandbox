@@ -1,0 +1,23 @@
+name: Phase 15 public cross-boundary integration
+on:
+  push:
+    paths:
+      - 'tests_python/test_cross_boundary_integration.py'
+      - '.github/workflows/phase-fifteen-integration.yml'
+  pull_request:
+    paths:
+      - 'tests_python/test_cross_boundary_integration.py'
+      - '.github/workflows/phase-fifteen-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cross-boundary-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests_python -v
