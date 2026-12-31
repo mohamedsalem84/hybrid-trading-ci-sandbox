@@ -1,0 +1,19 @@
+name: Phase 44 Offline Outage Policy
+on:
+  push:
+    paths:
+      - 'tests_python/test_phase_forty_four_outage_policy.py'
+      - '.github/workflows/phase-forty-four-outage-policy.yml'
+  pull_request:
+  workflow_dispatch:
+jobs:
+  outage-policy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests_python -p 'test_phase_forty_four_outage_policy.py' -v
